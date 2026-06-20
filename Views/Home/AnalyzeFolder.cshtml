@@ -1,0 +1,62 @@
+﻿@using System.Text.Json
+@using FolderCheckerMVC.DTO
+@model PathComparationDTO
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    bool anyRecord = Model.AddedFiles.Any() || Model.AddedFolders.Any() || Model.RemovedFiles.Any() || Model.RemovedFolders.Any() || Model.ChangedFiles.Any();
+}
+<h1>Results of analysis</h1>
+
+@if (Model.AddedFolders.Any())
+{
+    <h3>Added folders</h3>
+    foreach(var f in Model.AddedFolders)
+    {
+        <div>@f.Name</div>
+    }
+}
+@if (Model.RemovedFolders.Any())
+{
+    <h3>Removed folders</h3>
+    foreach (var f in Model.RemovedFolders)
+    {
+        <div>@f.Name</div>
+    }
+}
+@if (Model.AddedFiles.Any())
+{
+    <h3>Added files</h3>
+    foreach (var f in Model.AddedFiles)
+    {
+        <div>@f.Name</div>
+    }
+}
+@if (Model.RemovedFiles.Any())
+{
+    <h3>Removed files</h3>
+    foreach (var f in Model.RemovedFiles)
+    {
+        <div>@f.Name</div>
+    }
+}
+@if (Model.ChangedFiles.Any())
+{
+    <h3>Changed files</h3>
+    foreach (var f in Model.ChangedFiles)
+    {
+        <div>@f.Name   | new ver. @f.Version</div>
+    }
+}
+@if (!anyRecord)
+{
+    <div>No changes in folder</div>
+}
+else
+{
+    <form asp-action="SaveData" method="post">
+        <input type="hidden" name="modelData" value="@JsonSerializer.Serialize(Model.ComparedPath)" />
+        <button type="submit">Save new</button>
+    </form>
+}

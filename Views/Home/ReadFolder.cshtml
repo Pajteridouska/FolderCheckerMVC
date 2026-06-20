@@ -1,0 +1,25 @@
+﻿@using System.Text.Json
+@model RootPath
+<h1>@Model.FullPath</h1>
+
+<div>
+    <div @(Model?.Folders.Count > 0  ? "" : "hidden")>
+        <h2>List of folders</h2>
+        @foreach(var item in Model.Folders)
+        {
+            <p>@item.Name</p>
+        }
+    </div>
+    <div @(Model?.Files.Count > 0  ? "" : "hidden")>
+        <h2>List of files</h2>
+        @foreach(var item in Model.Files)
+        {
+            <p>@item.Name</p>
+        }
+    </div>
+</div>
+<form asp-action="SaveData" method="post">
+    <input type="hidden" name="modelData" value="@JsonSerializer.Serialize(Model)" />
+    <button type="submit">Save</button>
+</form>
+

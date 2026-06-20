@@ -1,0 +1,15 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+
+    <form method="post">
+        <label for="folderPath">Write path for folder to check: </label>
+        <input type="text" name="folderPath" id="folderPath" />
+
+        <button asp-action="ReadFolder" type="submit">Read</button> 
+        <button asp-action="AnalyzeFolder" type="submit">Analyze</button>
+    </form>
+</div>
